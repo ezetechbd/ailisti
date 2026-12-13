@@ -29,7 +29,6 @@ This repository contains the complete production website as plain static files, 
 - **Saved list** — bookmark favorite tools; the list is kept in the visitor's browser, never uploaded
 - **Light / dark theme** — automatic time-of-day switching plus a manual toggle that is remembered
 - **Profession guides** — curated tool collections for 350 specific jobs
-- **Owner dashboard** at [`/admin`](https://ailisti.com/admin) for editing listings and managing the review queue; edits stay in the browser's local storage and are not sent to any server
 - **No accounts, no tracking** — favorites and preferences never leave the visitor's device (see the [privacy policy](https://ailisti.com/privacy))
 
 ## Repository contents
@@ -43,17 +42,12 @@ This repository contains the complete production website as plain static files, 
 | `sitemap.xml` | Canonical URLs for search engines |
 | `robots.txt` | Crawler rules |
 | `og-image.png` | Social sharing preview image |
-| `googlecf55329e3e717661.html` | Google Search Console domain verification |
 
 ## How the site works
 
 **One file, no build step, no framework.** `index.html` *is* the website: HTML, CSS, JavaScript, the whole dataset and the fonts are all embedded in it. Any static file host can serve the site, and nothing needs to be installed or compiled. The only external requests the page makes are one hosted app-logo image and outbound links to the tools' own websites.
 
 **Client-side routing.** A History API router serves `/tools`, `/categories`, `/models`, `/companies`, `/professions`, `/hardware`, `/skills`, `/privacy` and the admin view — restoring the right page on load and handling back/forward navigation.
-
-**Deep links on GitHub Pages.** GitHub Pages answers unknown paths with the custom `404.html`. That file remembers the requested URL, forwards to `/`, and the app then restores the original view — so a link such as [ailisti.com/admin](https://ailisti.com/admin) opens the correct page directly instead of an error.
-
-**SEO for a client-rendered site.** The page ships a crawlable `<noscript>` A–Z directory listing every entry as plain text, JSON-LD structured data (WebSite + SearchAction, FAQPage), plus the usual canonical / Open Graph tags, `sitemap.xml` and `robots.txt`.
 
 ## Deploying updates
 
